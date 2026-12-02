@@ -19,7 +19,7 @@ redirigir_log()
 
 # Establecer variables de configuración
 variables = parametros()
-variables['robot'] = 'contractual_v1'
+variables['robot'] = 'contractual_v2'
 
 # Cargar base de datos de contratación "base_de_datos_Contratacion.xlsx" en solo texto
 dfbase = read_excel(variables['base'], dtype=str)
@@ -55,7 +55,7 @@ for i in range(0, len(dfbase)):
     # Identificacióndel contrato
     if not esperar(r, variables, 'txtContractReference1Gen', 'Campo Número del contrato'): continue
     r.type('txtContractReference1Gen', '[clear]' + proceso) # Campor Número de contrato
-    r.type('txaContractDescription1Gen', '[clear]PRESTAR SERVICIOS PROFESIONALES Y DE APOYO A LA GESTIÓN COMO ' + dfbase.loc[i, 'PERFIL (PROFESION)']) # Campo Objeto del contrato
+    r.type('txaContractDescription1Gen', '[clear]' + dfbase.loc[i, 'PERFIL (PROFESION)']) # Campo Objeto del contrato
     r.click('rdbgLiquidationValue_1') # Liquidación Radio button No
     r.click('rdbgEnvironmentObligationValue_1') # Obligaciones Ambientales Radio button No
     r.click('rdbgPostConsumptionObligationValue_1') # Obligaciones por consumo Radio button No
