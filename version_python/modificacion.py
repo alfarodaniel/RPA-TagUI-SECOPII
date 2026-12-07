@@ -19,7 +19,7 @@ redirigir_log()
 
 # Establecer variables de configuración
 variables = parametros()
-variables['robot'] = 'modificación_v5'
+variables['robot'] = 'modificación_v6'
 
 # Cargar base de datos de contratación "base_de_datos_Contratacion.xlsx" en solo texto
 dfbase = read_excel(variables['base'], dtype=str)
@@ -35,7 +35,7 @@ iniciar(r, variables)
 # %% Recorrer la base de datos
 for i in range(0, len(dfbase)):
     # Variables
-    #i=0
+    #i=1
     proceso = 'CPS-' + dfbase.loc[i, 'NUMERO DE CONTRATO'] + '-' + dfbase.loc[i, 'VIGENCIA']
 
     # Cargar página principal
@@ -55,35 +55,36 @@ for i in range(0, len(dfbase)):
     if not esperar(r, variables, '//*[@id="lnk_stpmStepManager9"]', 'Menú 8 Modificacione del Contrato'): continue
     r.click('//*[@id="lnk_stpmStepManager9"]') # Menú 8 Modificacione del Contrato
     if not esperar(r, variables, '//*[@id="btnMakeModification"]', 'Botón Modificar'): continue
+
+
+    # Paso 2: 1 Modificación del Contrato
+    print('Paso 2: 1 Modificación del Contrato --- proceso', proceso)    
     # Validar si el contrato está en edición
     if r.read('//*[@id="spnModificationStatusValue_0"]') == 'InEdition' or r.read('//*[@id="spnModificationStatusValue_0"]') == 'En edición':
         r.click('//*[@id="lnkEditLink_0"]') # Enlace Editar
     else:
         r.click('//*[@id="btnMakeModification"]') # Botón Modificar
-    
-    
-    # Paso 2: 1 Modificación del Contrato
-    print('Paso 2: 1 Modificación del Contrato --- proceso', proceso)
-    if not esperar(r, variables, 'lnkModifyContractGeneralLink', 'Enlace Modificar el contrato'): continue
-    r.click('lnkModifyContractGeneralLink') # Enlace Modificar el contrato
 
-    # Frame TIPO DE MODIFICACION
-    #if not esperar('ProcurementContractModificationConfirmCreateTypeModal_iframe', 'Frame TIPO DE MODIFICACION'): continue
-    r.frame('ProcurementContractModificationConfirmCreateTypeModal_iframe')
-    ##if not esperar(r, variables, 'btnConfirmGen', 'Campo Número del proceso',frame='ProcurementContractModificationConfirmCreateTypeModal_iframe'): continue
-    esperar(r, variables, 'btnConfirmGen', 'Campo Número del proceso',frame='ProcurementContractModificationConfirmCreateTypeModal_iframe')
-    #r.click('body')
-    r.click('//*[@id="chkBypassWorkflowCheck"]')
-    r.wait(1)
-    #r.type('//*[@id="chkBypassWorkflowCheck"]', '') # Check box ¿Requiere reconocimiento del proveedor?
-    #r.vision('type(Key.SPACE)')
-    #r.click('/html/body/div[2]/div/form/table/tbody/tr[2]/td/table/tbody/tr/td[2]/input[1]') # ?????? 
-    #r.wait(2)
-    #r.type('btnConfirmGen', '') # Botón Confirmar
-    #r.vision('type(Key.SPACE)')
-    r.click('btnConfirmGen')
-    r.wait(5)
-    r.frame()
+        if not esperar(r, variables, 'lnkModifyContractGeneralLink', 'Enlace Modificar el contrato'): continue
+        r.click('lnkModifyContractGeneralLink') # Enlace Modificar el contrato
+
+        # Frame TIPO DE MODIFICACION
+        #if not esperar('ProcurementContractModificationConfirmCreateTypeModal_iframe', 'Frame TIPO DE MODIFICACION'): continue
+        r.frame('ProcurementContractModificationConfirmCreateTypeModal_iframe')
+        ##if not esperar(r, variables, 'btnConfirmGen', 'Campo Número del proceso',frame='ProcurementContractModificationConfirmCreateTypeModal_iframe'): continue
+        esperar(r, variables, 'btnConfirmGen', 'Campo Número del proceso',frame='ProcurementContractModificationConfirmCreateTypeModal_iframe')
+        #r.click('body')
+        r.click('//*[@id="chkBypassWorkflowCheck"]')
+        r.wait(1)
+        #r.type('//*[@id="chkBypassWorkflowCheck"]', '') # Check box ¿Requiere reconocimiento del proveedor?
+        #r.vision('type(Key.SPACE)')
+        #r.click('/html/body/div[2]/div/form/table/tbody/tr[2]/td/table/tbody/tr/td[2]/input[1]') # ?????? 
+        #r.wait(2)
+        #r.type('btnConfirmGen', '') # Botón Confirmar
+        #r.vision('type(Key.SPACE)')
+        r.click('btnConfirmGen')
+        r.wait(5)
+        r.frame()
 
 
     # Paso 3: 2 Información general
